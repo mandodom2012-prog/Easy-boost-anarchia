@@ -1,0 +1,28 @@
+plugins {
+    id "java"
+}
+
+group = "pl.anarchia"
+version = "1.0.0"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = "UTF-8"
+}
+
+jar {
+    archiveFileName = "EasyBoostAnarchia.jar"
+    from("LICENSE") {
+        into("")
+    }
+}
+
+tasks.register("buildMod") {
+    dependsOn tasks.named("jar")
+}
